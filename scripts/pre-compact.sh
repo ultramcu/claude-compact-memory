@@ -29,9 +29,27 @@ HIST="$CWD/.claude/compact-history"
 SNAP="$HIST/$TS"
 mkdir -p "$SNAP" 2>/dev/null || exit 0
 
-# 1) carry over the semantic pending note from /checkpoint, if present
-if [ -f "$HIST/PENDING.md" ]; then
-  mv "$HIST/PENDING.md" "$SNAP/pending.md" 2>/dev/null
+# 1) carry over the semantic pending note from /checkpoint, if present.
+# Prefer this project's history dir; if the note isn't there, walk up a few
+# parent dirs — the /checkpoint skill may have written it to an ancestor
+# project root when cwd is a subfolder (stop at $HOME and the filesystem root).
+find_pending() {
+  local dir="$CWD" i=0
+  while [ -n "$dir" ] && [ "$i" -lt 6 ]; do
+    if [ -f "$dir/.claude/compact-history/PENDING.md" ]; then
+      printf '%s\n' "$dir/.claude/compact-history/PENDING.md"
+      return 0
+    fi
+    [ "$dir" = "/" ] && break
+    [ "$dir" = "$HOME" ] && break
+    dir="$(dirname "$dir")"
+    i=$((i+1))
+  done
+  return 1
+}
+PENDING_SRC="$(find_pending)"
+if [ -n "$PENDING_SRC" ] && [ -f "$PENDING_SRC" ]; then
+  mv "$PENDING_SRC" "$SNAP/pending.md" 2>/dev/null
 fi
 
 # 2) deterministic raw context: a readable tail of the transcript

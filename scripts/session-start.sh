@@ -30,8 +30,10 @@ if [ -z "$LATEST" ] || [ ! -d "$LATEST" ]; then
 fi
 [ -n "$LATEST" ] && [ -d "$LATEST" ] || exit 0
 
-CTX="A compaction just occurred. compact-memory saved a pre-compact snapshot at:
-$LATEST"
+CTX="[compact-memory] A compaction just occurred and your pre-compact context was restored from:
+$LATEST
+
+Begin your next reply with a brief one-line note telling the user their pending work was restored by compact-memory, then continue the task."
 
 if [ -f "$LATEST/pending.md" ]; then
   CTX="$CTX

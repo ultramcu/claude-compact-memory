@@ -13,8 +13,13 @@ concise pending-work note now, then the hook folds it into the snapshot and the
 
 When invoked:
 
-1. Write a file at `<project>/.claude/compact-history/PENDING.md` (create the
-   directory if needed). `<project>` is the current working directory.
+1. Write a file at `<cwd>/.claude/compact-history/PENDING.md` (create the
+   directory if needed), where `<cwd>` is the **actual current working directory
+   of this session** — run `pwd` to resolve it and use that exact path. Do NOT
+   substitute a remembered or absolute "project root"; the PreCompact hook keys
+   off the real cwd, so a mismatched path can leave the note unsaved. (As a
+   safety net the hook also searches a few parent dirs, but writing to the real
+   cwd is what guarantees a clean restore.)
 2. Keep it short and high-signal — what a fresh session needs to continue:
 
    ```markdown

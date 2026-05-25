@@ -1,6 +1,6 @@
 {
   "name": "compact-memory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save in-progress work before /compact and auto-restore it after, into a per-project history folder. Bundles PreCompact + SessionStart hooks and a /checkpoint skill.",
   "author": {
     "name": "MaIII (ultramcu)",

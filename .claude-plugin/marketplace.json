@@ -10,7 +10,7 @@
       "name": "compact-memory",
       "source": "./",
       "description": "Save in-progress work before /compact and auto-restore it after (PreCompact + SessionStart hooks + /checkpoint skill).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT"
     }
   ]
