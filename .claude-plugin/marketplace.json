@@ -1,0 +1,17 @@
+{
+  "name": "ultramcu",
+  "owner": {
+    "name": "MaIII (ultramcu)",
+    "email": "ultra_mcu@msn.com"
+  },
+  "description": "Claude Code plugins by ultramcu.",
+  "plugins": [
+    {
+      "name": "compact-memory",
+      "source": "./",
+      "description": "Save in-progress work before /compact and auto-restore it after (PreCompact + SessionStart hooks + /checkpoint skill).",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}
